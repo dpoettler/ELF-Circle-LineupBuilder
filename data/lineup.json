@@ -1,0 +1,54 @@
+{
+  "wednesday": {
+    "stages": [
+      {
+        "name": "Hard Dance Valley",
+        "artists": [
+          {
+            "id": "ms8ynmsmsplrxw2oo",
+            "name": "Brennan Heart",
+            "start": "20:00",
+            "end": "21:15",
+            "imageUrl": ""
+          }
+        ]
+      },
+      {
+        "name": "Club Circus",
+        "artists": [
+          {
+            "id": "ms8z5sckhau2seafk",
+            "name": "Midnight Rider",
+            "start": "23:00",
+            "end": "01:30",
+            "imageUrl": ""
+          }
+        ]
+      },
+      {
+        "name": "Mainstage",
+        "artists": [
+          {
+            "id": "ms901op00zjdn0bsa",
+            "name": "BUNT.",
+            "start": "18:00",
+            "end": "03:00",
+            "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb5b7e8e92c0f81880bf93bc6b"
+          }
+        ]
+      }
+    ]
+  },
+  "thursday": {
+    "stages": []
+  },
+  "friday": {
+    "stages": []
+  },
+  "saturday": {
+    "stages": []
+  },
+  "sunday": {
+    "stages": []
+  }
+}

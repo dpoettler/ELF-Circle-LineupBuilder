@@ -1,0 +1,18 @@
+services:
+  electric-love-lineup:
+    build: .
+    container_name: electric-love-lineup
+    restart: unless-stopped
+    # Internal Port for nginx proxy manager
+    expose:
+      - "3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=3000
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true

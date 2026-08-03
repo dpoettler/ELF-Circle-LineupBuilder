@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electric Love Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-text">
+          <h1>Electric Love Festival</h1>
+          <p class="subtitle">Lineup Builder</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="connection-status" id="connection-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Connecting...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="day-selector-wrapper">
+        <label for="day-select">Day</label>
+        <select id="day-select" class="day-select"></select>
+        <span class="day-info" id="day-info"></span>
+      </div>
+
+      <div class="controls-right">
+        <button class="btn btn-secondary" id="add-stage-btn">
+          <span class="btn-icon">+</span> Add Stage
+        </button>
+        <div class="export-buttons">
+          <button class="btn btn-accent" id="export-png-btn">
+            Export PNG
+          </button>
+          <button class="btn btn-accent" id="export-pdf-btn">
+            Export PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Add Dropdown (hidden by default) -->
+    <div class="stage-dropdown" id="stage-dropdown">
+      <div class="stage-dropdown-header">Add Stage</div>
+      <div class="stage-dropdown-list" id="stage-dropdown-list"></div>
+    </div>
+
+    <!-- Timeline Container -->
+    <div class="timeline-wrapper" id="timeline-wrapper">
+      <div class="timeline-empty" id="timeline-empty">
+        <h2>No stages yet</h2>
+        <p>Add a stage to start building your lineup</p>
+      </div>
+      <div class="timeline-container" id="timeline-container" style="display: none;">
+        <!-- Timeline will be rendered here by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Artist Form Modal -->
+  <div class="modal-overlay" id="artist-modal" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Artist</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="artist-form" class="modal-form">
+        <input type="hidden" id="artist-id" />
+        <input type="hidden" id="artist-stage" />
+
+        <div class="form-group">
+          <label for="artist-name">Artist Name</label>
+          <input type="text" id="artist-name" placeholder="e.g. Headhunterz" required autocomplete="off" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="artist-start">Start Time</label>
+            <input type="time" id="artist-start" required />
+          </div>
+          <div class="form-group">
+            <label for="artist-end">End Time</label>
+            <input type="time" id="artist-end" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="artist-image">Profile Image URL <span class="optional">(optional)</span></label>
+          <input type="url" id="artist-image" placeholder="https://example.com/artist.jpg" />
+          <div class="image-preview" id="image-preview" style="display: none;">
+            <img id="preview-img" alt="Preview" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit">Add Artist</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="confirm-modal" style="display: none;">
+    <div class="modal modal-small">
+      <div class="modal-header">
+        <h2>Confirm Delete</h2>
+        <button class="modal-close" id="confirm-close">&times;</button>
+      </div>
+      <p class="confirm-message" id="confirm-message"></p>
+      <div class="form-actions">
+        <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
